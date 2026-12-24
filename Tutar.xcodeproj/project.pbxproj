@@ -28,7 +28,9 @@
 		9AAA301EF32D87DF77159938 /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E142DDFCCF1285D5D98427 /* DataController.swift */; };
 		9FCD1FB26621EE27C8F0E06F /* BudgetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4C926B6985B5CF49BBAF9 /* BudgetsView.swift */; };
 		A81A88E3D847010E18AD02A2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECD403C6742FF3E8CCE092D2 /* Assets.xcassets */; };
+		AE6935B0E28E734A0C51624C /* ExportIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B31A860426F6B718FFC18CE /* ExportIntents.swift */; };
 		B09132C900080F56DF43CB66 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EC38EE1A5375A47A788499 /* RootView.swift */; };
+		BE9CB4333ED625BFA17949D1 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = E187BA1D6B015956CAAD0684 /* AppShortcuts.strings */; };
 		C9955AA0FDA7AD06D4D440D9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F16079640051B2058B6BD086 /* PrivacyInfo.xcprivacy */; };
 		D19A300A344CCD1820893491 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = F89A593B0C03AF68BD37E85C /* Localizable.stringsdict */; };
 		DD5AFACB0BFDC297C1BECD7C /* DataTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 144A9BEFC0F8169726108599 /* DataTransfer.swift */; };
@@ -84,6 +86,8 @@
 		13D92C390683949CD1795ABF /* AppFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeatureTests.swift; sourceTree = "<group>"; };
 		144A9BEFC0F8169726108599 /* DataTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataTransfer.swift; sourceTree = "<group>"; };
 		14B4D9D937EF7093AA2A3257 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		1A45ED11795209659224D54F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		21F29B50938A5D7B42617C53 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		23A4C926B6985B5CF49BBAF9 /* BudgetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetsView.swift; sourceTree = "<group>"; };
 		294FDB7DC412FDF105207E28 /* TutarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutarUITests.swift; sourceTree = "<group>"; };
 		2A0090F02BF400F1DB783846 /* TutarUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TutarUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -95,6 +99,7 @@
 		5592D40B040FD141F76B515E /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60CE970A511C121AF7629A6A /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		662A4BBE6CB4D995AC13CC8D /* MainModel 4.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "MainModel 4.xcdatamodel"; sourceTree = "<group>"; };
+		6B31A860426F6B718FFC18CE /* ExportIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportIntents.swift; sourceTree = "<group>"; };
 		6B8D866ABE825AC1F6E5A9DF /* TutarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutarWidget.swift; sourceTree = "<group>"; };
 		6BD9A61E024F182601B49DBB /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
 		70C55D836328559DD1473074 /* SavingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsView.swift; sourceTree = "<group>"; };
@@ -122,6 +127,7 @@
 		018E4AF55B33166E8AC7F9F5 /* Localizations */ = {
 			isa = PBXGroup;
 			children = (
+				E187BA1D6B015956CAAD0684 /* AppShortcuts.strings */,
 				5B8427708A6974ABDF0A0554 /* InfoPlist.strings */,
 				E60467E9AF30C22B21645615 /* Localizable.strings */,
 				F89A593B0C03AF68BD37E85C /* Localizable.stringsdict */,
@@ -186,6 +192,7 @@
 				6BD9A61E024F182601B49DBB /* CategoriesView.swift */,
 				A7E142DDFCCF1285D5D98427 /* DataController.swift */,
 				144A9BEFC0F8169726108599 /* DataTransfer.swift */,
+				6B31A860426F6B718FFC18CE /* ExportIntents.swift */,
 				0B0EFE5E90A9325CF1D4A9FF /* InstallmentPlanner.swift */,
 				60CE970A511C121AF7629A6A /* OnboardingView.swift */,
 				C1EC38EE1A5375A47A788499 /* RootView.swift */,
@@ -378,6 +385,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BE9CB4333ED625BFA17949D1 /* AppShortcuts.strings in Resources */,
 				A81A88E3D847010E18AD02A2 /* Assets.xcassets in Resources */,
 				95DAE04CFFC8D4C74C5DE961 /* InfoPlist.strings in Resources */,
 				94A38F664B055974E6CD38C0 /* Localizable.strings in Resources */,
@@ -407,6 +415,7 @@
 				5B6C4A37A7C6DF602ABDC593 /* CategoriesView.swift in Sources */,
 				9AAA301EF32D87DF77159938 /* DataController.swift in Sources */,
 				DD5AFACB0BFDC297C1BECD7C /* DataTransfer.swift in Sources */,
+				AE6935B0E28E734A0C51624C /* ExportIntents.swift in Sources */,
 				EBC837C9F37F93F5EA900B2B /* InstallmentPlanner.swift in Sources */,
 				734EFB1558C61ACD65524840 /* MainModel.xcdatamodeld in Sources */,
 				52FDE9923D8B5B74801F661F /* OnboardingView.swift in Sources */,
@@ -467,6 +476,15 @@
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
+		E187BA1D6B015956CAAD0684 /* AppShortcuts.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				1A45ED11795209659224D54F /* en */,
+				21F29B50938A5D7B42617C53 /* tr */,
+			);
+			name = AppShortcuts.strings;
+			sourceTree = "<group>";
+		};
 		E60467E9AF30C22B21645615 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -524,7 +542,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 9LYL5R6LS4;
 				ENABLE_APP_INTENTS_METADATA_EXTRACTION = NO;
@@ -541,7 +559,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -580,6 +598,8 @@
 				CODE_SIGN_ENTITLEMENTS = app/Tutar/Tutar.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Manual;
+				ENABLE_APP_INTENTS_METADATA_EXTRACTION = YES;
+				EXTRACT_APP_INTENTS_METADATA = YES;
 				INFOPLIST_FILE = app/Tutar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -653,7 +673,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 9LYL5R6LS4;
 				ENABLE_APP_INTENTS_METADATA_EXTRACTION = NO;
@@ -676,7 +696,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -757,6 +777,8 @@
 				CODE_SIGN_ENTITLEMENTS = app/Tutar/Tutar.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
+				ENABLE_APP_INTENTS_METADATA_EXTRACTION = YES;
+				EXTRACT_APP_INTENTS_METADATA = YES;
 				INFOPLIST_FILE = app/Tutar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

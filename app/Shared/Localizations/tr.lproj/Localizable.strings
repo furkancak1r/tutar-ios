@@ -379,3 +379,6 @@
 "widget.next" = "Sıradaki taksit";
 "widget.none" = "Yaklaşan taksit yok";
 "widget.open" = "Tutar’ı aç";
+
+"Export Tutar full backup" = "Tutar tam yedeğini dışa aktar";
+"Export Tutar transactions as CSV" = "Tutar işlemlerini CSV olarak dışa aktar";

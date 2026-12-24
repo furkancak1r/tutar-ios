@@ -1,5 +1,6 @@
 // Copyright © 2026 Furkan Çakır. Licensed under GPLv3.
 
+import AppIntents
 import CoreData
 import XCTest
 @testable import Tutar
@@ -859,5 +860,25 @@ final class DataFeatureTests: XCTestCase {
         }
         if let error = controller.loadError { throw error }
         XCTAssertTrue(controller.isStoreLoaded)
+    }
+}
+
+final class ExportIntentTests: XCTestCase {
+    @MainActor
+    func testShortcutFilesMatchSettingsFormats() async throws {
+        let backup = try await ExportBackupIntent().perform()
+        let json = try XCTUnwrap(backup.value)
+        XCTAssertEqual(json.filename, "Tutar.json")
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: json.data) as? [String: Any])
+        XCTAssertEqual(object["format"] as? String, "com.furkancakir.tutar.backup")
+        XCTAssertEqual(object["version"] as? Int, 3)
+        for key in ["categories", "transactions", "budgets", "overallBudgets", "templates", "holdings"] {
+            XCTAssertNotNil(object[key] as? [Any], key)
+        }
+
+        let transactions = try await ExportCSVIntent().perform()
+        let csv = try XCTUnwrap(transactions.value)
+        XCTAssertEqual(csv.filename, "Tutar.csv")
+        XCTAssertEqual(csv.data, try DataController.shared.exportCSV(language: .system))
     }
 }

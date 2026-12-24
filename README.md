@@ -28,6 +28,12 @@ Tutar; aylık bütçe planlama, günlük gelir gider takibi, harcama analizi ve 
 
 Taksitler ayrı bir sekme değildir. Yeni veya mevcut bir işlemin **Plan** alanında, “Tek sefer” ve “Tekrar” seçeneklerinin yanında ayarlanır; oluşan taksitler ait oldukları aylardaki normal işlem listesinde görünür.
 
+## Kısayollar ve Siri
+
+Kısayollar’da Tutar’ı arayın. **Tutar tam yedeğini dışa aktar** eylemi JSON yedeği, **Tutar işlemlerini CSV olarak dışa aktar** eylemi CSV dosyası verir. Sonraki adım olarak **Dosyayı Kaydet** ekleyip güvendiğiniz bir klasör seçin. Tam yedek finansal verilerinizi içerir.
+
+Düzenli yedek için Kısayollar → Otomasyon’da günün bir saatini veya Tutar’ın kapanmasını seçin. iOS her yeni işlem kaydı için otomasyon tetikleyicisi sunmaz. Cihazın kilidini açmanız gerekebilir. Uygulama Kilidi açıksa her dışa aktarımda kimlik doğrulaması gerekir. Siri’ye “Tutar yedeğini al” diyerek de başlatabilirsiniz.
+
 ## Kurulum ve geliştirme
 
 Gereksinimler: macOS, Xcode 26 veya daha yeni sürüm ve [XcodeGen](https://github.com/yonaskolb/XcodeGen).
@@ -82,6 +88,8 @@ Tutar ve tüm türev kod GNU General Public License v3.0 altında yayımlanır. 
 ---
 
 ## English
+
+In Shortcuts, search for Tutar and choose **Export Tutar full backup** (JSON) or **Export Tutar transactions as CSV**. Add **Save File** and choose a trusted folder. Run it on a schedule or when Tutar closes. iOS has no trigger for each new transaction. You may need to unlock your device, and App Lock requires authentication for each export. You can also ask Siri to “Back up Tutar”.
 
 Tutar is a completely free and open-source iPhone/iPad app for tracking everyday income, expenses, and card installments. It contains no advertising, analytics, tracking, account system, purchases, subscriptions, donations, or paywalls.
 
