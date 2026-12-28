@@ -882,3 +882,44 @@ final class ExportIntentTests: XCTestCase {
         XCTAssertEqual(csv.data, try DataController.shared.exportCSV(language: .system))
     }
 }
+
+extension ExportIntentTests {
+    @MainActor
+    func testLatestTransactionUsesCreationTimeAndExclusiveCutoff() async throws {
+        let intent = LatestTransactionsIntent()
+        let empty = try await intent.perform()
+        XCTAssertEqual(empty.value, "[]")
+        let controller = DataController.shared
+        let category = try XCTUnwrap(controller.context.fetch(Category.fetchRequest()).first { !$0.income })
+        let first = try controller.createTransaction(note: "first", category: category, income: false,
+                                                     amountMinorUnits: 100, date: .now)
+        let note = "a, \"b\"\nc"
+        let last = try controller.createTransaction(note: note, category: category, income: false,
+                                                    amountMinorUnits: 1234, date: Date(timeIntervalSince1970: 0))
+        defer {
+            controller.context.delete(last)
+            controller.context.delete(first)
+            try? controller.context.save()
+        }
+        let cutoff = Date(timeIntervalSince1970: 100)
+        first.createdAt = cutoff
+        last.createdAt = cutoff.addingTimeInterval(1)
+        try controller.context.save()
+
+        func rows(_ json: String?) throws -> [[String: Any]] {
+            try XCTUnwrap(JSONSerialization.jsonObject(with: Data(XCTUnwrap(json).utf8)) as? [[String: Any]])
+        }
+        let latest = try await intent.perform()
+        let result = try rows(latest.value)
+        XCTAssertEqual(result.count, 1)
+        XCTAssertEqual(result.first?["id"] as? String, last.id?.uuidString)
+        XCTAssertEqual(result.first?["note"] as? String, note)
+        XCTAssertEqual(result.first?["amount"] as? Double, 12.34)
+        intent.since = cutoff
+        let filtered = try await intent.perform()
+        XCTAssertEqual(try rows(filtered.value).count, 1)
+        intent.since = cutoff.addingTimeInterval(-1)
+        let both = try await intent.perform()
+        XCTAssertEqual(try rows(both.value).count, 2)
+    }
+}

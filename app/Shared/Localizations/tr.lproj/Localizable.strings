@@ -382,3 +382,6 @@
 
 "Export Tutar full backup" = "Tutar tam yedeğini dışa aktar";
 "Export Tutar transactions as CSV" = "Tutar işlemlerini CSV olarak dışa aktar";
+"Get latest Tutar transaction" = "Tutar son işlemi getir";
+"Added after" = "Bu tarihten sonra eklenenler";
+"Returns the latest entry as a JSON array. Set a date to get all entries added after it." = "Son eklenen işlemi JSON dizisi olarak döndürür. Tarih seçerseniz o tarihten sonra eklenen tüm işlemleri getirir.";
