@@ -495,9 +495,9 @@ final class TutarUITests: XCTestCase {
         openTab("Settings", in: app)
 
         XCTAssertTrue(app.staticTexts["Number entry"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["App Lock"].exists)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "currencyPicker").firstMatch.exists)
         app.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "biometricLockToggle").firstMatch.waitForExistence(timeout: 5))
         app.swipeUp()
         XCTAssertTrue(app.buttons["Import data"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Export transactions as CSV"].exists)
