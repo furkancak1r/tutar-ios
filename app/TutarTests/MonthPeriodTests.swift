@@ -420,6 +420,94 @@ final class MonthPeriodDataTests: XCTestCase {
         }
     }
 
+    func testFullBackupRestoresStatementPeriodAndOverrides() async throws {
+        let source = DataController(inMemory: true, cloudEnabled: false)
+        let destination = DataController(inMemory: true, cloudEnabled: false)
+        try await waitUntilLoaded(source)
+        try await waitUntilLoaded(destination)
+        let defaults = UserDefaults.tutar
+        let keys = MonthPeriods.Keys.self
+        defaults.set(1, forKey: keys.mode)
+        defaults.set(20, forKey: keys.cutoffDay)
+        defaults.set(#"{"2026-11":18}"#, forKey: keys.overrides)
+        let data = try source.exportBackup()
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let settings = try XCTUnwrap(json["periodSettings"] as? [String: Any])
+        XCTAssertEqual(settings["mode"] as? Int, 1)
+        XCTAssertEqual(settings["cutoffDay"] as? Int, 20)
+        XCTAssertEqual(settings["overrides"] as? [String: Int], ["2026-11": 18])
+
+        defaults.set(0, forKey: keys.mode)
+        defaults.set(31, forKey: keys.cutoffDay)
+        defaults.set(#"{"2026-12":21}"#, forKey: keys.overrides)
+        _ = try destination.importData(data, fileExtension: "json", language: .turkish)
+        let restored = MonthPeriods.stored(calendar: try gregorian("Europe/Istanbul"))
+        XCTAssertEqual(restored.cutoffDay, 20)
+        XCTAssertEqual(restored.overrides, ["2026-11": 18])
+        let november19 = try date(restored.calendar, 2026, 11, 19)
+        XCTAssertEqual(restored.key(for: restored.month(containing: november19)), "2026-12")
+    }
+
+    func testBackupPreservesInactiveCutoffAndClearsOldOverrides() async throws {
+        let controller = DataController(inMemory: true, cloudEnabled: false)
+        try await waitUntilLoaded(controller)
+        let defaults = UserDefaults.tutar
+        let keys = MonthPeriods.Keys.self
+        defaults.set(0, forKey: keys.mode)
+        defaults.set(29, forKey: keys.cutoffDay)
+        defaults.set("{}", forKey: keys.overrides)
+        let data = try controller.exportBackup()
+        defaults.set(1, forKey: keys.mode)
+        defaults.set(20, forKey: keys.cutoffDay)
+        defaults.set(#"{"2026-11":18}"#, forKey: keys.overrides)
+        _ = try controller.importData(data, fileExtension: "json", language: .turkish)
+        XCTAssertFalse(MonthPeriods.stored().isCustom)
+        XCTAssertEqual(defaults.integer(forKey: keys.cutoffDay), 29)
+        XCTAssertTrue(MonthPeriods.stored().overrides.isEmpty)
+    }
+
+    func testOlderAndInvalidBackupsLeavePeriodSettingsAlone() async throws {
+        let controller = DataController(inMemory: true, cloudEnabled: false)
+        try await waitUntilLoaded(controller)
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: controller.exportBackup()) as? [String: Any])
+        let defaults = UserDefaults.tutar
+        defaults.set(1, forKey: MonthPeriods.Keys.mode)
+        defaults.set(24, forKey: MonthPeriods.Keys.cutoffDay)
+        defaults.set(#"{"2026-10":23}"#, forKey: MonthPeriods.Keys.overrides)
+        let before = MonthPeriods.stored()
+
+        func restore() throws {
+            let data = try JSONSerialization.data(withJSONObject: json)
+            _ = try controller.importData(data, fileExtension: "json", language: .turkish)
+        }
+        json.removeValue(forKey: "periodSettings")
+        for version in 1 ... 3 {
+            json["version"] = version
+            try restore()
+            XCTAssertEqual(MonthPeriods.stored(), before)
+        }
+        let invalid: [[String: Any]] = [
+            ["mode": 2, "cutoffDay": 12, "overrides": [:]],
+            ["mode": 0, "cutoffDay": 32, "overrides": [:]],
+            ["mode": 1, "cutoffDay": 20, "overrides": ["2026-13": 10]],
+            ["mode": 1, "cutoffDay": 20, "overrides": ["2026-12": 0]]
+        ]
+        for settings in invalid {
+            json["periodSettings"] = settings
+            XCTAssertThrowsError(try restore())
+            XCTAssertEqual(MonthPeriods.stored(), before)
+        }
+
+        // Valid settings cannot be applied before the last record has been checked.
+        json["periodSettings"] = ["mode": 0, "cutoffDay": 31, "overrides": [:]] as [String: Any]
+        json["holdings"] = [[
+            "id": UUID().uuidString, "assetCode": "invalid", "quantity": 1,
+            "quoteMode": 0, "manualPrice": 0, "manualQuoteDeclined": false
+        ]] as [[String: Any]]
+        XCTAssertThrowsError(try restore())
+        XCTAssertEqual(MonthPeriods.stored(), before)
+    }
+
     // Test 3: setting changes keep every record and every field, and leave the context clean.
     func testSwitchingPeriodSettingsChangesNoRecord() async throws {
         let controller = DataController(inMemory: true, cloudEnabled: false)
