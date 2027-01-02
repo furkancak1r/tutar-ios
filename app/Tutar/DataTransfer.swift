@@ -109,6 +109,35 @@ private struct TutarBackup: Codable {
     let overallBudgets: [OverallBudgetRecord]
     let templates: [TemplateRecord]
     let holdings: [HoldingRecord]?
+    let periodSettings: PeriodSettingsRecord?
+}
+
+private struct PeriodSettingsRecord: Codable {
+    let mode: Int
+    let cutoffDay: Int
+    let overrides: [String: Int]
+
+    init(defaults: UserDefaults) {
+        let keys = MonthPeriods.Keys.self
+        let periods = MonthPeriods.stored(defaults: defaults)
+        mode = periods.isCustom ? 1 : 0
+        // Calendar mode keeps the last custom day for the next switch.
+        let day = defaults.object(forKey: keys.cutoffDay) as? Int ?? MonthPeriods.defaultCutoffDay
+        cutoffDay = (1 ... 31).contains(day) ? day : MonthPeriods.defaultCutoffDay
+        overrides = periods.overrides
+    }
+
+    func validate() throws {
+        guard (0 ... 1).contains(mode), (1 ... 31).contains(cutoffDay),
+              overrides.allSatisfy({ MonthPeriods.isValidKey($0.key) && (1 ... 31).contains($0.value) })
+        else { throw DataTransferError.invalidFormat }
+    }
+
+    func restore(to defaults: UserDefaults) {
+        defaults.set(cutoffDay, forKey: MonthPeriods.Keys.cutoffDay)
+        defaults.set(MonthPeriods.encode(overrides), forKey: MonthPeriods.Keys.overrides)
+        defaults.set(mode, forKey: MonthPeriods.Keys.mode)
+    }
 }
 
 private struct CategoryRecord: Codable {
@@ -193,7 +222,7 @@ extension DataController {
             "CountsInPreviousMonth"
         ]
 
-        var rows = try context.fetch(request).map { transaction in
+        var rows = try context.fetch(request).map { transaction -> [String] in
             [
                 Self.iso8601.string(from: transaction.wrappedDate),
                 transaction.note ?? "",
@@ -320,7 +349,8 @@ extension DataController {
             budgets: budgets,
             overallBudgets: overall,
             templates: templates,
-            holdings: holdings
+            holdings: holdings,
+            periodSettings: PeriodSettingsRecord(defaults: .tutar)
         )
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
@@ -349,6 +379,7 @@ extension DataController {
         let backup = try decoder.decode(TutarBackup.self, from: data)
         guard backup.format == "com.furkancakir.tutar.backup" else { throw DataTransferError.invalidFormat }
         guard (1 ... 3).contains(backup.version) else { throw DataTransferError.unsupportedVersion }
+        try backup.periodSettings?.validate()
 
         let existingCategories = try context.fetch(Category.fetchRequest())
         var categoriesByID = Dictionary(uniqueKeysWithValues: existingCategories.compactMap { category in
@@ -557,6 +588,12 @@ extension DataController {
         }
 
         try save()
+        // UserDefaults cannot be rolled back with the Core Data context.
+        if let settings = backup.periodSettings {
+            settings.restore(to: .tutar)
+            PeriodSettingsSync.push()
+            updateWidgetSnapshot()
+        }
         return DataTransferResult(imported: imported, skipped: skipped)
     }
 

@@ -28,6 +28,10 @@ Tutar; aylık bütçe planlama, günlük gelir gider takibi, harcama analizi ve 
 
 Taksitler ayrı bir sekme değildir. Yeni veya mevcut bir işlemin **Plan** alanında, “Tek sefer” ve “Tekrar” seçeneklerinin yanında ayarlanır; oluşan taksitler ait oldukları aylardaki normal işlem listesinde görünür.
 
+### Yedekte ay dönemi
+
+Tam JSON yedeğinde `periodSettings` alanı ay dönemini saklar. Örneğin `{"mode":1,"cutoffDay":20,"overrides":{"2026-11":18}}` için dönem normalde ayın 20’sinde, Kasım 2026’da ise 18’inde biter. `mode: 0` takvim ayını kullanır. Tam yedeği geri yüklemek bu ayarları da değiştirir. Alan yoksa mevcut ayarlar korunur. İşlem CSV’si ay dönemi ayarlarını içermez.
+
 ## Kısayollar ve Siri
 
 Kısayollar’da Tutar’ı arayın. **Tutar tam yedeğini dışa aktar** eylemi JSON yedeği, **Tutar işlemlerini CSV olarak dışa aktar** eylemi CSV dosyası verir. Sonraki adım olarak **Dosyayı Kaydet** ekleyip güvendiğiniz bir klasör seçin. Tam yedek finansal verilerinizi içerir.
@@ -94,6 +98,8 @@ Tutar ve tüm türev kod GNU General Public License v3.0 altında yayımlanır. 
 ## English
 
 **Get latest Tutar transaction** returns a JSON array ordered by creation time, newest first. Leave **Added after** blank for the latest entry or set it to return all entries created strictly after that time. No matches returns `[]`. Check the entry’s `id` before sending an email to avoid duplicates.
+
+Full JSON backups include `periodSettings`. For example, `{"mode":1,"cutoffDay":20,"overrides":{"2026-11":18}}` ends each period on the 20th except November 2026, which ends on the 18th. Mode 0 uses calendar months. Restoring a backup replaces these settings only if the field is present. Transaction CSV files do not include period settings.
 
 In Shortcuts, search for Tutar and choose **Export Tutar full backup** (JSON) or **Export Tutar transactions as CSV**. Add **Save File** and choose a trusted folder. Run it on a schedule or when Tutar closes. iOS has no trigger for each new transaction. You may need to unlock your device, and App Lock requires authentication for each export. You can also ask Siri to “Back up Tutar”.
 
